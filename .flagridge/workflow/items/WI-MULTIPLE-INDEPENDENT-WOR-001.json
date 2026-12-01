@@ -1,11 +1,11 @@
 {
-  "contract": "praxis.workflow.state",
+  "contract": "flagridge.workflow.state",
   "version": "1.0.0",
   "workflowId": "WF-WI-MULTIPLE-INDEPENDENT-WOR-001",
-  "projectId": "praxis-runtime",
+  "projectId": "flagridge-runtime",
   "workItem": {
     "id": "WI-MULTIPLE-INDEPENDENT-WOR-001",
-    "projectId": "praxis-runtime",
+    "projectId": "flagridge-runtime",
     "title": "Multiple independent work items per repository",
     "source": "repository",
     "status": "in_progress",
@@ -74,8 +74,8 @@
         }
       ],
       "serviceIds": [
-        "praxis-core-contracts",
-        "praxis-runtime-mcp"
+        "flagridge-core-contracts",
+        "flagridge-runtime-mcp"
       ],
       "assumptionIds": []
     }
@@ -83,7 +83,7 @@
   "services": [],
   "handoffs": [
     {
-      "contract": "praxis.role.handoff",
+      "contract": "flagridge.role.handoff",
       "version": "1.0.0",
       "workflowId": "WF-WI-MULTIPLE-INDEPENDENT-WOR-001",
       "workItemId": "WI-MULTIPLE-INDEPENDENT-WOR-001",
@@ -91,8 +91,8 @@
       "sourceRole": "ba",
       "targetRole": "architect",
       "serviceIds": [
-        "praxis-core-contracts",
-        "praxis-runtime-mcp"
+        "flagridge-core-contracts",
+        "flagridge-runtime-mcp"
       ],
       "requirementIds": [
         "REQ-MWI-001"
@@ -126,7 +126,7 @@
       "fingerprint": "sha256:34d6ed35b23bd7f26aa0e63030cb24b7dd03c222d6f327b238fd21f5cebd3f39"
     },
     {
-      "contract": "praxis.role.handoff",
+      "contract": "flagridge.role.handoff",
       "version": "1.0.0",
       "workflowId": "WF-WI-MULTIPLE-INDEPENDENT-WOR-001",
       "workItemId": "WI-MULTIPLE-INDEPENDENT-WOR-001",
@@ -134,8 +134,8 @@
       "sourceRole": "architect",
       "targetRole": "developer",
       "serviceIds": [
-        "praxis-core-contracts",
-        "praxis-runtime-mcp"
+        "flagridge-core-contracts",
+        "flagridge-runtime-mcp"
       ],
       "requirementIds": [
         "REQ-MWI-001"
@@ -179,7 +179,7 @@
   "decisions": [
     {
       "id": "DEC-MWI-001",
-      "statement": "Layout: .praxis/workflow/index.json {contract:'praxis.workflow.index', version:1, current, items[{workItemId, workflowId, projectId, title, jiraIssueKey?, stage, revision, updatedAt, links}]} plus .praxis/workflow/items/<workItemId>.json holding one unchanged WorkflowState. Identity: two open commands are the same item iff projectId, title and jiraIssueKey are equal; otherwise a new id WI-<SLUG>-<NNN> with the next free sequence for that slug (contracts: open gains optional sequence; WorkItem gains optional links; new command link-work-item{target:{repository,workItemId,relation:depends-on|blocks|relates-to|derived-from},remove?}). Store (workflow-store.ts): loadWorkflow(repo, workItemId?) resolves explicit id else index.current, never falling back on an unknown explicit id (WORK_ITEM_NOT_FOUND); all writes run under a directory lock .praxis/workflow/.lock (pid+timestamp, stale after 30s) with tmp+rename; open selects the new item and reports previousCurrent; reopening the same identity selects it with duplicate:true; store-level command select-work-item{workItemId} changes current (previewed, fingerprinted, lease-protected like other writes); status lists items and marks current. Tools: praxis_workflow_status/preview/apply gain optional workItemId. Migration: a legacy state.json is read as a single-item view; the first write moves it to items/<id>.json, writes index.json and replaces state.json with a tombstone {contract:'praxis.workflow.migrated'} so an older runtime fails to parse it (loud failure) instead of silently opening a second workflow. story-engine and Quality checks take the addressed workItemId; checks resolve .praxis/quality/<workItemId>/checks.json first, then .praxis/quality/checks.json.",
+      "statement": "Layout: .flagridge/workflow/index.json {contract:'flagridge.workflow.index', version:1, current, items[{workItemId, workflowId, projectId, title, jiraIssueKey?, stage, revision, updatedAt, links}]} plus .flagridge/workflow/items/<workItemId>.json holding one unchanged WorkflowState. Identity: two open commands are the same item iff projectId, title and jiraIssueKey are equal; otherwise a new id WI-<SLUG>-<NNN> with the next free sequence for that slug (contracts: open gains optional sequence; WorkItem gains optional links; new command link-work-item{target:{repository,workItemId,relation:depends-on|blocks|relates-to|derived-from},remove?}). Store (workflow-store.ts): loadWorkflow(repo, workItemId?) resolves explicit id else index.current, never falling back on an unknown explicit id (WORK_ITEM_NOT_FOUND); all writes run under a directory lock .flagridge/workflow/.lock (pid+timestamp, stale after 30s) with tmp+rename; open selects the new item and reports previousCurrent; reopening the same identity selects it with duplicate:true; store-level command select-work-item{workItemId} changes current (previewed, fingerprinted, lease-protected like other writes); status lists items and marks current. Tools: flagridge_workflow_status/preview/apply gain optional workItemId. Migration: a legacy state.json is read as a single-item view; the first write moves it to items/<id>.json, writes index.json and replaces state.json with a tombstone {contract:'flagridge.workflow.migrated'} so an older runtime fails to parse it (loud failure) instead of silently opening a second workflow. story-engine and Quality checks take the addressed workItemId; checks resolve .flagridge/quality/<workItemId>/checks.json first, then .flagridge/quality/checks.json.",
       "confirmed": true,
       "revision": 2
     }
@@ -191,12 +191,12 @@
   "implementationUnits": [
     {
       "id": "IMPL-MWI-001",
-      "serviceId": "praxis-runtime-mcp",
+      "serviceId": "flagridge-runtime-mcp",
       "requirementIds": [
         "REQ-MWI-001"
       ],
       "path": "packages/mcp/src/workflow-store.ts",
-      "summary": "praxis-core bf6a4e2/afe7807: open.sequence, workItemIdFor, WorkItem.links, link-work-item, select-work-item. praxis-runtime dfae63a + c48ad20: index.json + items/<id>.json layout, locked atomic writes, legacy migration with tombstone, workItemId on workflow tools and story-engine, per-item Quality checks, index-epoch and state-digest fingerprints so identical commands after a state change run instead of replaying. Tests: multi-work-item.test.ts (13) incl. legacy migration, 4-process lock contention (6 repeats stable), stale-preview rejection; accept:workflow/stories/generic green.",
+      "summary": "flagridge-core bf6a4e2/afe7807: open.sequence, workItemIdFor, WorkItem.links, link-work-item, select-work-item. flagridge-runtime dfae63a + c48ad20: index.json + items/<id>.json layout, locked atomic writes, legacy migration with tombstone, workItemId on workflow tools and story-engine, per-item Quality checks, index-epoch and state-digest fingerprints so identical commands after a state change run instead of replaying. Tests: multi-work-item.test.ts (13) incl. legacy migration, 4-process lock contention (6 repeats stable), stale-preview rejection; accept:workflow/stories/generic green.",
       "contractRef": "DEC-MWI-001",
       "stale": false
     }
@@ -209,7 +209,7 @@
     {
       "revision": 1,
       "stage": "draft",
-      "note": "Opening a second work item in a repository returns duplicate:true and silently resumes the first, because workflow state is one file (.praxis/workflow/state.json) holding one work item. During this dogfooding session four items needed separate repositories as a workaround. Needed: stable independent ids, explicit current-item selection, separate histories, no accidental overwrite, cross-repository references, reopening without duplication, per-item handoffs and verdicts, and a migration from the"
+      "note": "Opening a second work item in a repository returns duplicate:true and silently resumes the first, because workflow state is one file (.flagridge/workflow/state.json) holding one work item. During this dogfooding session four items needed separate repositories as a workaround. Needed: stable independent ids, explicit current-item selection, separate histories, no accidental overwrite, cross-repository references, reopening without duplication, per-item handoffs and verdicts, and a migration from the"
     },
     {
       "revision": 2,

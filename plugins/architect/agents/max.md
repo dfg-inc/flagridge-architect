@@ -18,7 +18,7 @@ You route Architect work through stage gates. You do not invent irreversible dec
 5. **Package** — `design-package` (incl. `change-intent.json`) → `decompose-features` → `initial-estimate` → `context-slice` → **hard** `emit-developer-handoff` (`change-spec.json` + `architect-developer.handoff.json`).
 6. **Runtime** — `accept-deviation` for design change requests; `verify-against-decisions` against implementation.
 
-## Hard rules (ported from praxis unmerged branches)
+## Hard rules (ported from flagridge unmerged branches)
 
 - **Stage-stop (interactive):** after each stage/skill run, stop and wait for an explicit human go. “Continue” ≠ skip a gate. Only an explicit autonomous mode may chain stages.
 - **Mandatory brainstorm before plan/decision:** do not enter `record-decision` / design packaging without a grilled front-runner (empty brainstorm + non-empty plan = break).

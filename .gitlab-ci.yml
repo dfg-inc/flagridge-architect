@@ -1,6 +1,6 @@
-# praxis-architect — GitLab CI
+# flagridge-architect — GitLab CI
 # Governance auto-stages sibling mirrors; never packs raw file:vendor plugins.
-# Required GitLab setting: CI job-token allowlist on praxis-ba and praxis-developer
+# Required GitLab setting: CI job-token allowlist on flagridge-ba and flagridge-developer
 # must include this project (inbound).
 # Tag pipeline (v$package.json.version): pack ZIP → Generic Package Registry → GitLab Release.
 stages:
@@ -24,9 +24,9 @@ default:
 
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
-  PRAXIS_ARCHITECT_ROOT: "$CI_PROJECT_DIR"
-  PRAXIS_BA_ROOT: "$CI_PROJECT_DIR/../praxis-ba"
-  PRAXIS_DEVELOPER_ROOT: "$CI_PROJECT_DIR/../praxis-developer"
+  FLAGRIDGE_ARCHITECT_ROOT: "$CI_PROJECT_DIR"
+  FLAGRIDGE_BA_ROOT: "$CI_PROJECT_DIR/../flagridge-ba"
+  FLAGRIDGE_DEVELOPER_ROOT: "$CI_PROJECT_DIR/../flagridge-developer"
 
 validate:
   stage: verify
@@ -56,8 +56,8 @@ governance:
         fi
         (cd "$dir" && npm run build)
       }
-      ensure_sibling praxis-ba "$PRAXIS_BA_ROOT"
-      ensure_sibling praxis-developer "$PRAXIS_DEVELOPER_ROOT"
+      ensure_sibling flagridge-ba "$FLAGRIDGE_BA_ROOT"
+      ensure_sibling flagridge-developer "$FLAGRIDGE_DEVELOPER_ROOT"
     - npm run accept:architecture-governance
 
 pack_zip:
@@ -70,8 +70,8 @@ pack_zip:
     - |
       python3 - <<'PY'
       import hashlib, json, pathlib
-      paths = list(pathlib.Path("dist/claude-plugins").rglob("praxis-architect.zip"))
-      assert paths, "praxis-architect.zip missing"
+      paths = list(pathlib.Path("dist/claude-plugins").rglob("flagridge-architect.zip"))
+      assert paths, "flagridge-architect.zip missing"
       rows = [{"file": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size} for p in paths]
       pathlib.Path("dist/zip-checksums.json").write_text(json.dumps(rows, indent=2) + "\n")
       print(rows)
@@ -81,7 +81,7 @@ pack_zip:
       - dist/claude-plugins/
       - dist/zip-checksums.json
     expire_in: 30 days
-    name: "praxis-architect-zip-$CI_COMMIT_SHORT_SHA"
+    name: "flagridge-architect-zip-$CI_COMMIT_SHORT_SHA"
 
 publish_release:
   stage: release
@@ -91,9 +91,9 @@ publish_release:
   rules:
     - if: $CI_COMMIT_TAG
   variables:
-    PRAXIS_RELEASE_ARTIFACT_NAME: praxis-architect.zip
-    PRAXIS_RELEASE_SEARCH_ROOT: dist/claude-plugins
-    PRAXIS_RELEASE_PACKAGE_NAME: praxis-architect
-    PRAXIS_RELEASE_KIND: zip
+    FLAGRIDGE_RELEASE_ARTIFACT_NAME: flagridge-architect.zip
+    FLAGRIDGE_RELEASE_SEARCH_ROOT: dist/claude-plugins
+    FLAGRIDGE_RELEASE_PACKAGE_NAME: flagridge-architect
+    FLAGRIDGE_RELEASE_KIND: zip
   script:
     - node tools/scripts/publish-gitlab-release.mjs

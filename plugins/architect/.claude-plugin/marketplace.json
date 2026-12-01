@@ -1,14 +1,14 @@
 {
-  "name": "praxis",
+  "name": "flagridge",
   "owner": {
     "name": "dfuture-co"
   },
-  "description": "Praxis Phase 1 marketplace entry for praxis-architect.",
+  "description": "Flagridge Phase 1 marketplace entry for flagridge-architect.",
   "plugins": [
     {
-      "name": "praxis-architect",
+      "name": "flagridge-architect",
       "source": "./",
-      "description": "Praxis Architect — design packages, decisions, NFR budgets, platform contracts.",
+      "description": "Flagridge Architect — design packages, decisions, NFR budgets, platform contracts.",
       "version": "0.1.0-alpha.49.3"
     }
   ]

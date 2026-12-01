@@ -1,17 +1,17 @@
-# praxis-architect
+# flagridge-architect
 
-Independent Praxis Architect Skills plugin. Distribution: **`praxis-architect.zip`**.
+Independent Flagridge Architect Skills plugin. Distribution: **`flagridge-architect.zip`**.
 
 ## Clone / develop
 
 ```bash
-git clone https://github.com/dfg-inc/praxis-architect.git
-cd praxis-architect
+git clone https://github.com/dfg-inc/flagridge-architect.git
+cd flagridge-architect
 npm ci
 # Optional: sibling checkouts for cross-role governance
-export PRAXIS_BA_ROOT=/path/to/praxis-ba
-export PRAXIS_DEVELOPER_ROOT=/path/to/praxis-developer
-export PRAXIS_ARCHITECT_ROOT=$PWD
+export FLAGRIDGE_BA_ROOT=/path/to/flagridge-ba
+export FLAGRIDGE_DEVELOPER_ROOT=/path/to/flagridge-developer
+export FLAGRIDGE_ARCHITECT_ROOT=$PWD
 npm run verify
 ```
 
@@ -19,7 +19,7 @@ Governance uses pack-safe staged mirrors (never raw `file:vendor` plugin trees).
 
 ## Install
 
-[Releases](https://github.com/dfg-inc/praxis-architect/releases): `praxis-architect.zip` + `release-meta.json`.
+[Releases](https://github.com/dfg-inc/flagridge-architect/releases): `flagridge-architect.zip` + `release-meta.json`.
 
 ## Release
 

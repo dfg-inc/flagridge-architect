@@ -1,6 +1,6 @@
 ---
 name: grill
-description: Adversarial one-question-at-a-time grilling with recommended answers; Architect Phase 1 port from praxis feat/grill-rules (WBS 4.4–4.7 adjacent).
+description: Adversarial one-question-at-a-time grilling with recommended answers; Architect Phase 1 port from flagridge feat/grill-rules (WBS 4.4–4.7 adjacent).
 ---
 
 # Grill (Architect)
