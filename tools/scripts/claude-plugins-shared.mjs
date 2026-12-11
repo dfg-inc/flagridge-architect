@@ -9,6 +9,7 @@ export const PLUGINS = [
     requiredSkills: [
       "plan-jira-epic",
       "resume-architecture",
+      "resume-work",
       "materialize-work-package",
       "architecture-status",
       "local-workflow",
